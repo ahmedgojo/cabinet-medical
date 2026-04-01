@@ -1,0 +1,301 @@
+/* =========================
+   EXTRA PRO (Login + subtle animation)
+   ========================= */
+
+/* animated background glow (lightweight) */
+@keyframes floatGlow {
+  0% { transform: translate3d(0,0,0); filter: blur(0px); opacity: .75; }
+  50% { transform: translate3d(0,-10px,0); filter: blur(1px); opacity: .9; }
+  100% { transform: translate3d(0,0,0); filter: blur(0px); opacity: .75; }
+}
+
+.bg-glow {
+  position: fixed;
+  inset: -120px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(600px 400px at 20% 20%, rgba(90,120,255,.20), transparent 65%),
+    radial-gradient(560px 380px at 80% 30%, rgba(255,90,210,.16), transparent 65%),
+    radial-gradient(700px 420px at 55% 85%, rgba(60,255,220,.12), transparent 70%);
+  animation: floatGlow 8s ease-in-out infinite;
+}
+
+/* ===== Login layout ===== */
+.login-wrap{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.login-shell{
+  width: min(1020px, 100%);
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+@media (max-width: 900px){
+  .login-shell{ grid-template-columns: 1fr; }
+  .login-photo{ min-height: 220px; }
+}
+
+.login-photo{
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+}
+.login-photo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(120deg, rgba(12,18,40,.85), rgba(12,18,40,.35) 55%, rgba(12,18,40,.85)),
+    radial-gradient(600px 400px at 30% 20%, rgba(90,120,255,.25), transparent 65%),
+    radial-gradient(520px 360px at 80% 70%, rgba(255,90,210,.18), transparent 65%);
+  z-index: 0;
+}
+.login-photo-content{
+  position: relative;
+  z-index: 1;
+  padding: 26px;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.login-kicker{
+  display:inline-flex;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.14);
+  color: rgba(255,255,255,.88);
+  font-weight: 800;
+  font-size: 12px;
+}
+.login-photo-title{
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: .2px;
+  margin: 0;
+}
+.login-photo-sub{
+  margin: 0;
+  color: rgba(255,255,255,.72);
+  line-height: 1.45;
+  max-width: 46ch;
+}
+
+/* Right form panel */
+.login-form{
+  padding: 26px;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+}
+
+/* stronger glass card inside */
+.login-card{
+  border-radius: 22px;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  box-shadow: 0 22px 60px rgba(0,0,0,.40);
+}
+
+/* nicer contained button hover */
+.MuiButton-contained{
+  transition: transform .16s ease, filter .16s ease !important;
+}
+.MuiButton-contained:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* subtle input glow on focus */
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline{
+  border-color: rgba(90,120,255,.55) !important;
+  box-shadow: 0 0 0 4px rgba(90,120,255,.12);
+}
+
+/* tiny footer link */
+.login-credit{
+  font-size: 12px;
+  color: rgba(255,255,255,.62);
+}
+.login-credit a{
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* ======================================================
+   ADMIN DASHBOARD – PRO STYLE (SIDEBAR + STATS + NAVBAR)
+   ====================================================== */
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+  background: linear-gradient(180deg, #0b1020, #0e1630);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 25px 60px rgba(0,0,0,.45);
+}
+
+.sidebar .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: rgba(255,255,255,.75);
+  transition: all .2s ease;
+}
+
+.sidebar .nav-item:hover {
+  background: rgba(255,255,255,.07);
+  color: #fff;
+  transform: translateX(4px);
+}
+
+.sidebar .nav-item.active {
+  background: linear-gradient(
+    90deg,
+    rgba(90,120,255,.35),
+    rgba(255,90,210,.25)
+  );
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.15);
+}
+
+/* ---------- PAGE TITLE ---------- */
+.page-title {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  margin-bottom: 22px;
+  background: linear-gradient(90deg, #ffffff, #9bb3ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- STAT CARDS ---------- */
+.stat-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.04)
+  );
+  border-radius: 20px;
+  padding: 18px 20px;
+  min-width: 170px;
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 18px 45px rgba(0,0,0,.35);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 65px rgba(0,0,0,.45);
+}
+
+.stat-title {
+  font-size: 14px;
+  color: rgba(255,255,255,.70);
+  font-weight: 700;
+}
+
+.stat-value {
+  font-size: 34px;
+  font-weight: 900;
+  margin-top: 6px;
+  color: #fff;
+}
+
+/* ---------- TABLE / BOX ---------- */
+.table-box {
+  background: rgba(255,255,255,.05);
+  border-radius: 20px;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 20px 50px rgba(0,0,0,.4);
+}
+
+/* ---------- NAVBAR ---------- */
+.MuiAppBar-root {
+  background: linear-gradient(
+    90deg,
+    rgba(12,18,40,.85),
+    rgba(18,26,60,.75)
+  ) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.nav-user {
+  font-weight: 800;
+  color: #ffffff;
+}
+/* =========================================
+   LAYOUT: Sidebar left + content right
+   ========================================= */
+
+:root{
+  --navW: 280px;      /* عرض sidebar */
+  --topbarH: 74px;    /* طول navbar (قريب) */
+}
+
+/* Grid layout: sidebar left, content right */
+.layout{
+  display: grid;
+  grid-template-columns: var(--navW) 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+/* خليه يبان مجنّب ومثبت */
+.sidebar{
+  width: var(--navW);
+  position: sticky;
+  top: calc(var(--topbarH) + 14px);
+  height: calc(100vh - var(--topbarH) - 28px);
+  overflow: auto;
+  border-radius: 20px;
+}
+
+/* المحتوى ما يبقاش يطلع تحت sidebar */
+.page{
+  padding: 16px 18px 28px;
+}
+
+/* main content box optional */
+.main-content{
+  min-height: calc(100vh - var(--topbarH) - 28px);
+}
+
+/* Responsive: فالموبايل sidebar كتولي فوق */
+@media (max-width: 980px){
+  :root{ --navW: 1fr; }
+  .layout{ grid-template-columns: 1fr; }
+  .sidebar{
+    width: 100%;
+    height: auto;
+    position: relative;
+    top: 0;
+  }
+}
